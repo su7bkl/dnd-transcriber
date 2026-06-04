@@ -1,0 +1,207 @@
+:root {
+  --bg: #1a1410;
+  --bg-soft: #221b16;
+  --bg-card: #2a221c;
+  --border: #3a2e26;
+  --text: #f1e7da;
+  --muted: #b39d8a;
+  --accent: #c98a3a;
+  --accent-strong: #e0a050;
+  --danger: #c05050;
+  --ok: #6a9a4e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue",
+    "PT Root UI", "Roboto", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  text-align: center;
+  padding: 3rem 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #2a1f17 0%, var(--bg) 100%);
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+main {
+  max-width: 50rem;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  outline: none;
+}
+
+.dropzone:hover, .dropzone:focus {
+  border-color: var(--accent);
+  background: #2a1f17;
+}
+
+.dropzone.drag-over {
+  border-color: var(--accent-strong);
+  background: #332519;
+  transform: scale(1.01);
+}
+
+.dz-icon { font-size: 3rem; margin: 0 0 0.5rem; }
+.dz-title { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 600; }
+.dz-sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.status, .result, .chunks {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.status-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.status-file { font-weight: 600; word-break: break-all; }
+.status-sub { color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
+
+.status-actions { display: flex; gap: 0.5rem; }
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.btn:hover { background: #322720; }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1410;
+  font-weight: 600;
+}
+
+.btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+
+.btn-ghost { background: transparent; }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.progress {
+  height: 8px;
+  background: #1a1410;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 0.25s ease;
+}
+
+.status-meta { color: var(--muted); font-size: 0.85rem; }
+
+.result-head, .chunks h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 1rem;
+}
+
+.result-head h2, .chunks h2 { margin: 0; }
+
+.result-actions { display: flex; gap: 0.5rem; }
+
+.result-text {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 30rem;
+  overflow-y: auto;
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.chunks ol { padding-left: 1.25rem; margin: 0; }
+.chunks li {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.chunks .chunk-time { color: var(--muted); font-size: 0.8rem; }
+.chunks .chunk-text {
+  margin-top: 0.35rem;
+  white-space: pre-wrap;
+  font-size: 0.92rem;
+}
+
+.error {
+  color: var(--danger);
+  background: #2a1414;
+  border: 1px solid #4a2222;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: var(--muted);
+}
+
+code {
+  background: var(--bg-soft);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}

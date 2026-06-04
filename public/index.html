@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DnD Audio Transcriber</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🎲 DnD Audio Transcriber</h1>
+      <p class="lead">
+        Запись DnD-сессии → нарезка → Gemini с контекстом предыдущих фрагментов → расшифровка на русском.
+      </p>
+    </header>
+
+    <main>
+      <section id="dropzone" class="dropzone" tabindex="0">
+        <div class="dropzone-inner">
+          <p class="dz-icon">📁</p>
+          <p class="dz-title">Перетащите аудиофайл сюда</p>
+          <p class="dz-sub">или нажмите, чтобы выбрать. mp3, wav, m4a, ogg, flac — до 500 МБ</p>
+          <input id="file-input" type="file" accept="audio/*" hidden />
+        </div>
+      </section>
+
+      <section id="status" class="status" hidden>
+        <div class="status-row">
+          <div>
+            <div class="status-file" id="status-file"></div>
+            <div class="status-sub" id="status-sub">Подготовка…</div>
+          </div>
+          <div class="status-actions">
+            <button id="cancel-btn" class="btn btn-ghost">Отменить</button>
+          </div>
+        </div>
+        <div class="progress">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div class="status-meta" id="status-meta"></div>
+      </section>
+
+      <section id="result" class="result" hidden>
+        <div class="result-head">
+          <h2>Расшифровка</h2>
+          <div class="result-actions">
+            <button id="copy-btn" class="btn">Копировать</button>
+            <button id="download-btn" class="btn btn-primary">Скачать .txt</button>
+            <button id="reset-btn" class="btn btn-ghost">Новый файл</button>
+          </div>
+        </div>
+        <pre id="result-text" class="result-text"></pre>
+      </section>
+
+      <section id="chunks" class="chunks" hidden>
+        <h2>Фрагменты</h2>
+        <ol id="chunks-list"></ol>
+      </section>
+    </main>
+
+    <footer>
+      <small>
+        Глоссарий DnD-имён и терминов редактируется в <code>glossary.js</code>.
+        Чанки по <span id="chunk-seconds">—</span> сек.
+      </small>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

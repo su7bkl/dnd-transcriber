@@ -1,0 +1,21 @@
+{
+  "name": "dnd-audio-transcriber",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DnD session transcriber: chunks audio, sends each chunk to Gemini with rolling context of prior transcriptions.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
